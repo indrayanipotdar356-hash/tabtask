@@ -1,0 +1,28 @@
+<div class="container">
+    <ul class="nav nav-pills">
+  <li *ngFor="let tab of tabsArr"
+  
+  class="nav-item">
+ <a 
+      href="javascript:;"
+      (click)="ontabchange(tab.framework)"
+      class="nav-link"
+      
+      [ngClass]="{ active: selectedskills === tab.framework }">
+      
+      {{ tab.title }}
+    </a>
+
+  </li>
+</ul>
+
+
+
+<div class="card" *ngFor="let tab of tabsArr">
+  <div class="card-body"
+       
+       *ngIf="selectedskills === tab.framework"
+       [innerHTML]="tab.tabcontent">
+  </div>
+</div>
+</div>
